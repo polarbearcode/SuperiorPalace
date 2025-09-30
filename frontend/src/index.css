@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC&display=swap");
+@import "tailwindcss";
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
@@ -107,4 +108,61 @@ nav {
 .ps-sidebar-root {
   width: 300px !important; /* or 350px, depending on your text */
   min-width: 300px !important;
+}
+
+.ps-menu-button {
+  padding: 10px 20px !important;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+}
+
+.menu-display {
+  display: flex;
+  height: 100vh;
+  max-width: 95vw;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+/* Table cells */
+td {
+  width: 10px; /* fixed column width */
+  height: 50px; /* fixed row height */
+  overflow: hidden; /* hide overflow content */
+  text-overflow: ellipsis; /* add ... if text too long */
+  white-space: nowrap; /* keep text on one line */
+  vertical-align: middle; /* center text vertically */
+  align-items: center; /* vertical centering */
+  justify-content: center; /* horizontal centering */
+  color: black;
+  font-size: 1.5rem;
+  font-family: "Courier New", Courier, monospace;
+  padding: 0 15px;
+}
+
+/* Constrain child elements inside td */
+td > * {
+  max-width: 100%;
+  max-height: 50px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-section-title {
+  color: darkred;
+  justify-content: center;
+  align-items: center;
+  display: grid;
+  font-size: 3rem;
+  margin: 0 auto;
+  margin-bottom: 2rem;
+}
+
+td > span {
+  color: black;
+  font-size: 1.5rem;
+  font-family: "Courier New", Courier, monospace;
 }
