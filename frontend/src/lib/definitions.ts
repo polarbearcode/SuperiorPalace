@@ -7,3 +7,9 @@ export type MenuFoodItem = {
   spicy: boolean;
   imageUrl?: string;
 };
+
+export type MenuCategory = {
+  name: string;
+  chineseName: string;
+  urlSuffix: string;
+};
