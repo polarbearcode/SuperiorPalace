@@ -96,12 +96,12 @@ func recordSeedRun(client *supabase.Client, seedName string) error {
 }
 
 func addMenuCategories(client *supabase.Client, categories []MenuCategory) error {
-	_, _, err := client.From("MenuCategories").Insert(categories, false, "", "*", "").Execute()
+	_, _, err := client.From("menucategories").Insert(categories, false, "", "*", "").Execute()
 	return err
 }
 
 func addMenuItems(client *supabase.Client, items []MenuItem) error {
-	_, _, err := client.From("MenuItems").Insert(items, false, "", "*", "").Execute()
+	_, _, err := client.From("menuitems").Insert(items, false, "", "*", "").Execute()
 	return err
 }
 
