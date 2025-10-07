@@ -40,6 +40,7 @@ func seedMenu() error {
 	// Query seed table to see if seed needs to be run
 	seedExists, err := checkIfSeedExists(client, seedName)
 	if err != nil {
+		fmt.Printf("%s: failed to check seed existence: %v", seedName, err)
 		return fmt.Errorf("%s: failed to check seed existence: %v", seedName, err)
 	}
 	if seedExists {
@@ -70,7 +71,7 @@ func checkIfSeedExists(client *supabase.Client, seedName string) (bool, error) {
 	// struct mirrors seed table columns 
 	var existingSeed []struct {
 		NAME  string    `json:"name"`
-		RUN_AT time.Time `json:"run_at"`
+		RUN_AT string `json:"run_at"`
 	}
 
 	raw, _, err := client.From("seeds").Select("*", "", false).Eq("name", seedName).Execute()
@@ -104,6 +105,7 @@ func addMenuItems(client *supabase.Client, items []MenuItem) error {
 	_, _, err := client.From("menuitems").Insert(items, false, "", "*", "").Execute()
 	return err
 }
+
 
 func run() error {
     // actual app logic here
