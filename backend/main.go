@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"menu/config"
+	"net/http"
 	"os"
 	"time"
 
@@ -15,22 +16,9 @@ func seedMenu() error {
 
 	seedName := "seed_menu"
 
-	config.LoadEnv()
+	
 
-	// Set up connection to Supabase
-	API_KEY := os.Getenv("DB_API_KEY")
-
-	if API_KEY == "" {
-		return fmt.Errorf("%s: DB_API_KEY environment variable is not set", seedName)
-	}
-
-	DB_URL := os.Getenv("DB_URL")
-
-	if DB_URL == "" {
-		return fmt.Errorf("%s: DB_URL environment variable is not set", seedName)
-	}
-
-	client, err := supabase.NewClient(DB_URL, API_KEY, &supabase.ClientOptions{})
+	client, err := config.ConnectToDB()
 
 	if err != nil {
 		return fmt.Errorf("%s: failed to create Supabase client: %v", seedName, err)
@@ -67,6 +55,7 @@ func seedMenu() error {
 
 }
 
+// Check if a seed with the given name exists in the seeds table
 func checkIfSeedExists(client *supabase.Client, seedName string) (bool, error) {
 	// struct mirrors seed table columns 
 	var existingSeed []struct {
@@ -86,6 +75,7 @@ func checkIfSeedExists(client *supabase.Client, seedName string) (bool, error) {
 	return len(existingSeed) > 0, nil
 }
 
+// Record that a seed has been run by inserting into the seeds table
 func recordSeedRun(client *supabase.Client, seedName string) error {
 	// Insert a record into the seeds table to indicate this seed has been run
 	_, _, err := client.From("seeds").Insert(map[string]interface{}{
@@ -96,20 +86,42 @@ func recordSeedRun(client *supabase.Client, seedName string) error {
 	return err
 }
 
+// Add menu categories to the menucategories table
 func addMenuCategories(client *supabase.Client, categories []MenuCategory) error {
 	_, _, err := client.From("menucategories").Insert(categories, false, "", "*", "").Execute()
 	return err
 }
 
+// Add menu items to the menuitems table
 func addMenuItems(client *supabase.Client, items []MenuItem) error {
 	_, _, err := client.From("menuitems").Insert(items, false, "", "*", "").Execute()
 	return err
 }
 
+// Handles the frontend call to pull in menu categories and the menu items
+func handleFrontendDataPull(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")	
+	menuData := struct {
+		Categories []MenuCategory `json:"categories"`
+		Items      []MenuItem     `json:"items"`
+	}{
+		Categories: MenuCategories,
+		Items:      MenuItems,
+	}
+
+	jsonData, err := json.Marshal(menuData)
+	if err != nil {
+		http.Error(w, fmt.Sprintf("failed to marshal menu data to JSON: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	w.Write(jsonData)
+}
 
 func run() error {
     // actual app logic here
 	seedMenu()
+	http.HandleFunc()
     return nil
 }
 

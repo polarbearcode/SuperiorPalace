@@ -1,10 +1,12 @@
 package config
 
 import (
+	"fmt"
 	"log"
 	"os"
 
 	"github.com/joho/godotenv"
+	"github.com/supabase-community/supabase-go"
 )
 
 func LoadEnv() {
@@ -23,3 +25,29 @@ func LoadEnv() {
 		log.Fatalf("Error checking .env file: %v", err)
 	}
 }
+
+func ConnectToDB() (*supabase.Client, error) {
+	LoadEnv()
+
+	// Set up connection to Supabase
+	API_KEY := os.Getenv("DB_API_KEY")
+
+	if API_KEY == "" {
+		return nil, fmt.Errorf("error creating Supabase connection: DB_API_KEY environment variable is not set")
+	}
+
+	DB_URL := os.Getenv("DB_URL")
+
+	if DB_URL == "" {
+		return nil, fmt.Errorf("error creating Supabase connection: DB_URL environment variable is not set")
+	}
+
+	client, err := supabase.NewClient(DB_URL, API_KEY, &supabase.ClientOptions{})
+
+	if err != nil {
+		return nil, fmt.Errorf("failed to create Supabase client: %v", err)
+	}
+
+	return client, nil
+}
+
