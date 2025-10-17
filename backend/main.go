@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"log"
 	"menu/config"
 	"net/http"
 	"os"
@@ -101,15 +102,50 @@ func addMenuItems(client *supabase.Client, items []MenuItem) error {
 // Handles the frontend call to pull in menu categories and the menu items
 func handleFrontendDataPull(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")	
-	menuData := struct {
+
+	client, err := config.ConnectToDB()
+
+	if err != nil {
+		http.Error(w, fmt.Sprintf("failed to connect to database: %v", err), http.StatusInternalServerError)
+		return
+	}
+	
+
+	var menuCategories []MenuCategory
+	var menuItems []MenuItem
+
+	// Fetch menu categories
+	categoryRows, _, err := client.From("menucategories").Select("*", "", false).Execute()
+
+	if err != nil {
+		http.Error(w, fmt.Sprintf("failed to fetch menu categories: %v", err), http.StatusInternalServerError)
+		return
+	}
+	if err := json.Unmarshal(categoryRows, &menuCategories); err != nil {
+		http.Error(w, fmt.Sprintf("failed to unmarshal menu categories: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	// Fetch menu items
+	itemRows, _, err := client.From("menuitems").Select("*", "", false).Execute()
+
+	if err != nil {	
+		http.Error(w, fmt.Sprintf("failed to fetch menu items: %v", err), http.StatusInternalServerError)
+		return
+	}
+	if err := json.Unmarshal(itemRows, &menuItems); err != nil {
+		http.Error(w, fmt.Sprintf("failed to unmarshal menu items: %v", err), http.StatusInternalServerError)
+		return
+	}
+
+	jsonData, err := json.Marshal(struct {
 		Categories []MenuCategory `json:"categories"`
 		Items      []MenuItem     `json:"items"`
 	}{
-		Categories: MenuCategories,
-		Items:      MenuItems,
-	}
+		Categories: menuCategories,
+		Items:      menuItems,
+	})
 
-	jsonData, err := json.Marshal(menuData)
 	if err != nil {
 		http.Error(w, fmt.Sprintf("failed to marshal menu data to JSON: %v", err), http.StatusInternalServerError)
 		return
@@ -121,7 +157,9 @@ func handleFrontendDataPull(w http.ResponseWriter, r *http.Request) {
 func run() error {
     // actual app logic here
 	seedMenu()
-	http.HandleFunc()
+	http.HandleFunc("/", handleFrontendDataPull)
+	log.Println("Server running on http://localhost:8080")
+	log.Fatal(http.ListenAndServe(":8080", nil))
     return nil
 }
 
