@@ -3,11 +3,25 @@ package config
 import (
 	"fmt"
 	"log"
+	"net/http"
 	"os"
 
 	"github.com/joho/godotenv"
 	"github.com/supabase-community/supabase-go"
 )
+
+func EnableCORS(w http.ResponseWriter, r *http.Request) bool {
+    w.Header().Set("Access-Control-Allow-Origin", "*") // or "*" for all origins
+    w.Header().Set("Access-Control-Allow-Methods", "POST, GET, OPTIONS")
+    w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+
+    if r.Method == http.MethodOptions {
+        // Preflight request, return OK without further handling
+        w.WriteHeader(http.StatusNoContent)
+        return false
+    }
+    return true
+}
 
 func LoadEnv() {
 	if _, err := os.Stat(".env"); err == nil {
