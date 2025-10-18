@@ -101,6 +101,10 @@ func addMenuItems(client *supabase.Client, items []MenuItem) error {
 
 // Handles the frontend call to pull in menu categories and the menu items
 func handleFrontendDataPull(w http.ResponseWriter, r *http.Request) {
+
+	if !config.EnableCORS(w, r) {
+		return
+	}
 	w.Header().Set("Content-Type", "application/json")	
 
 	client, err := config.ConnectToDB()
@@ -157,7 +161,7 @@ func handleFrontendDataPull(w http.ResponseWriter, r *http.Request) {
 func run() error {
     // actual app logic here
 	seedMenu()
-	http.HandleFunc("/", handleFrontendDataPull)
+	http.HandleFunc("/api/", handleFrontendDataPull)
 	log.Println("Server running on http://localhost:8080")
 	log.Fatal(http.ListenAndServe(":8080", nil))
     return nil
