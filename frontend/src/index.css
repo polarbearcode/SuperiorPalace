@@ -90,23 +90,22 @@ nav {
 }
 
 .ps-sidebar-container {
-  overflow-y: hidden !important; /* completely disable scroll */
   scrollbar-width: none !important; /* Firefox */
   -ms-overflow-style: none !important; /* IE/Edge */
 }
 
 .ps-submenu-content {
-  overflow-y: hidden !important; /* completely disable scroll */
   scrollbar-width: none !important; /* Firefox */
   -ms-overflow-style: none !important; /* IE/Edge */
 }
 
 .ps-sidebar-container::-webkit-scrollbar {
+  overflow: auto;
   display: none; /* Chrome, Safari, Opera */
 }
 
 .ps-sidebar-root {
-  width: 300px !important; /* or 350px, depending on your text */
+  width: 700px !important; /* or 350px, depending on your text */
   min-width: 300px !important;
 }
 
@@ -165,4 +164,15 @@ td > span {
   color: black;
   font-size: 1.5rem;
   font-family: "Courier New", Courier, monospace;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow: auto;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  width: 0; /* remove scrollbar space */
+  height: 0;
+  background: transparent;
 }
