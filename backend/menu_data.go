@@ -45,4 +45,9 @@ var MenuItems = []MenuItem{
 	{"春卷", "Egg Rolls (4)", 8.95, "餐前美食 Appetizer"},
 	{"鍋貼", "Potstickers (6)", 8.95, "餐前美食 Appetizer"},
 	{"涼拌海蜇", "Jellyfish", 15.95, "餐前美食 Appetizer"},
+	{"木須肉", "Mu Shu Pork", 13.95, "木須類 Mu Shu"},
+	{"木須雞", "Mu Shu Chicken", 13.95, "木須類 Mu Shu"},
+	{"木須牛", "Mu Shu Beef", 13.95, "木須類 Mu Shu"},
+	{"什菜芙蓉", "Mixed Vegetables Egg Fu Young", 15.95, "芙蓉蛋類 Egg Fu Young"},
+	{"雞芙蓉", "Chicken Egg Fu Young", 15.95, "芙蓉蛋類 Egg Fu Young"},
 }
